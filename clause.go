@@ -307,6 +307,13 @@ func (cs *Conds) Append(sql any, args ...any) *Conds {
 	return cs
 }
 
+func (cs *Conds) AppendIf(cond bool, sql any, args ...any) *Conds {
+	if !cond {
+		return cs
+	}
+	return cs.Append(sql, args...)
+}
+
 func And(clauses ...SQLClause) *Conds {
 	return NewConds(" AND ", clauses...)
 }

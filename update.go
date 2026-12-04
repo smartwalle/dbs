@@ -102,6 +102,13 @@ func (ub *UpdateBuilder) Where(sql any, args ...any) *UpdateBuilder {
 	return ub
 }
 
+func (ub *UpdateBuilder) WhereIf(cond bool, sql any, args ...any) *UpdateBuilder {
+	if !cond {
+		return ub
+	}
+	return ub.Where(sql, args...)
+}
+
 func (ub *UpdateBuilder) OrderBy(sql any, args ...any) *UpdateBuilder {
 	if ub.orderBys == nil {
 		ub.orderBys = NewClauses(',')

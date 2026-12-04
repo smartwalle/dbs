@@ -78,6 +78,13 @@ func (db *DeleteBuilder) Where(sql any, args ...any) *DeleteBuilder {
 	return db
 }
 
+func (db *DeleteBuilder) WhereIf(cond bool, sql any, args ...any) *DeleteBuilder {
+	if !cond {
+		return db
+	}
+	return db.Where(sql, args...)
+}
+
 func (db *DeleteBuilder) OrderBy(sql any, args ...any) *DeleteBuilder {
 	if db.orderBys == nil {
 		db.orderBys = NewClauses(',')

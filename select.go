@@ -139,6 +139,13 @@ func (sb *SelectBuilder) Where(sql any, args ...any) *SelectBuilder {
 	return sb
 }
 
+func (sb *SelectBuilder) WhereIf(cond bool, sql any, args ...any) *SelectBuilder {
+	if !cond {
+		return sb
+	}
+	return sb.Where(sql, args...)
+}
+
 func (sb *SelectBuilder) GroupBy(groupBys ...string) *SelectBuilder {
 	sb.groupBys = append(sb.groupBys, groupBys...)
 	return sb
