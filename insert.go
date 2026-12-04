@@ -16,8 +16,6 @@ type InsertBuilder struct {
 	suffixes *Clauses
 }
 
-var ErrInsertValuesCountMismatch = errors.New("dbs: insert clause values count does not match columns")
-
 func NewInsertBuilder() *InsertBuilder {
 	var ib = &InsertBuilder{}
 	return ib
