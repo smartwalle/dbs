@@ -230,7 +230,14 @@ type Conds struct {
 }
 
 func NewConds(sep string, clauses ...SQLClause) *Conds {
-	return &Conds{sep: sep, clauses: clauses}
+	var cs = &Conds{sep: sep}
+	for _, clause := range clauses {
+		if isEmptyClause(clause) {
+			continue
+		}
+		cs.clauses = append(cs.clauses, clause)
+	}
+	return cs
 }
 
 func (cs *Conds) Clone() *Conds {
@@ -300,11 +307,35 @@ func (cs *Conds) reset() {
 
 func (cs *Conds) Append(sql any, args ...any) *Conds {
 	if raw, ok := sql.(SQLClause); ok {
+		if isEmptyClause(raw) {
+			return cs
+		}
 		cs.clauses = append(cs.clauses, raw)
 	} else {
-		cs.clauses = append(cs.clauses, SQL(sql, args...))
+		var clause = SQL(sql, args...)
+		if isEmptyClause(clause) {
+			return cs
+		}
+		cs.clauses = append(cs.clauses, clause)
 	}
 	return cs
+}
+
+// isEmptyClause 判断条款是否写不出任何内容。
+// 只覆盖 AppendIf/WhereIf 流程会产生的情况：空的 And/Or 容器。
+// 其余写法（空字符串、SQL("") 等）属于调用方自己的输入，库不做兜底。
+func isEmptyClause(clause SQLClause) bool {
+	switch raw := clause.(type) {
+	case *Conds:
+		return len(raw.clauses) == 0
+	case *CaseClause:
+		return len(raw.branches) == 0
+	case Clause:
+		if s, ok := raw.sql.(SQLClause); ok {
+			return isEmptyClause(s)
+		}
+	}
+	return false
 }
 
 func (cs *Conds) AppendIf(cond bool, sql any, args ...any) *Conds {
