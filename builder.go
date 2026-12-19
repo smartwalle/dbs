@@ -134,8 +134,7 @@ func scan(ctx context.Context, session Session, clause SQLClause, dest any) (err
 	}
 
 	var rows *sql.Rows
-	rows, err = session.QueryContext(ctx, query, args...)
-	if err != nil {
+	if rows, err = session.QueryContext(ctx, query, args...); err != nil {
 		return err
 	}
 	defer func() {
@@ -165,8 +164,7 @@ func scanRow(ctx context.Context, session Session, clause SQLClause, dest ...any
 	}
 
 	var row = session.QueryRowContext(ctx, query, args...)
-	err = row.Err()
-	if err != nil {
+	if err = row.Err(); err != nil {
 		return err
 	}
 
