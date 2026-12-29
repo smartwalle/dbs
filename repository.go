@@ -258,7 +258,7 @@ func (r *repository[E]) FindOrderedList(ctx context.Context, columns, orderBy, c
 }
 
 func (r *repository[E]) Tx(ctx context.Context, fn func(ctx context.Context) error, opts *TxOptions) (err error) {
-	var tx, _ = SessionFrom(ctx).(*Tx)
+	var tx, _ = SessionFromContext(ctx).(*Tx)
 	if tx == nil {
 		tx, err = r.db.BeginTx(ctx, opts)
 		if err != nil {

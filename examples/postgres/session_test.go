@@ -12,7 +12,7 @@ import (
 
 func TestSessionFromContextNil(t *testing.T) {
 	// SessionFromContext 对空 context 应返回 nil
-	session := dbs.SessionFrom(context.Background())
+	session := dbs.SessionFromContext(context.Background())
 	if session != nil {
 		t.Fatalf("SessionFromContext on empty context should return nil, got %T", session)
 	}
@@ -22,7 +22,7 @@ func TestContextWithSessionRoundTrip(t *testing.T) {
 	db := open(t)
 
 	ctx := dbs.WithSession(context.Background(), db)
-	session := dbs.SessionFrom(ctx)
+	session := dbs.SessionFromContext(ctx)
 	if session != db {
 		t.Fatalf("round-trip failed: want %p, got %p", db, session)
 	}

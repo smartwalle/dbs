@@ -123,7 +123,7 @@ func (db *DB) UseMapper(mapper Mapper) {
 }
 
 func (db *DB) Session(ctx context.Context) Session {
-	if session := SessionFrom(ctx); session != nil {
+	if session := SessionFromContext(ctx); session != nil {
 		return session
 	}
 	return db
@@ -170,7 +170,7 @@ func WithSession(ctx context.Context, session Session) context.Context {
 	return context.WithValue(ctx, sessionKey{}, session)
 }
 
-func SessionFrom(ctx context.Context) Session {
+func SessionFromContext(ctx context.Context) Session {
 	session, _ := ctx.Value(sessionKey{}).(Session)
 	return session
 }
